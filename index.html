@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jobify - Interview Confidence Trainer</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Jobify</h1>
+            <p class="subtitle">Free Interview Confidence Trainer for Students</p>
+        </header>
+
+        <main>
+            <!-- Start Screen -->
+            <div id="startScreen" class="screen active">
+                <div class="welcome-card">
+                    <h2>Welcome to Your Interview Practice Session</h2>
+                    <p>This tool will help you improve your interview confidence by analyzing:</p>
+                    <ul class="features-list">
+                        <li>👁️ Eye contact and attention</li>
+                        <li>🗣️ Speech clarity and pace</li>
+                        <li>⏱️ Filler words (um, uh, like)</li>
+                        <li>📊 Overall confidence score</li>
+                    </ul>
+                    <p class="privacy-note">🔒 100% Private - Everything runs in your browser. No data is uploaded.</p>
+                    <button id="startBtn" class="btn btn-primary">Start Practice Session</button>
+                </div>
+            </div>
+
+            <!-- Practice Screen -->
+            <div id="practiceScreen" class="screen">
+                <div class="video-section">
+                    <div class="video-container">
+                        <video id="videoElement" autoplay playsinline></video>
+                        <canvas id="canvas"></canvas>
+                        <div id="eyeContactIndicator" class="indicator">
+                            <span class="indicator-dot"></span>
+                            <span class="indicator-text">Checking eye contact...</span>
+                        </div>
+                    </div>
+                    
+                    <div class="controls">
+                        <button id="stopBtn" class="btn btn-danger">Stop Session</button>
+                        <div class="timer">
+                            <span id="sessionTimer">00:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metrics-section">
+                    <h3>Live Metrics</h3>
+                    
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <span class="metric-icon">👁️</span>
+                            <span class="metric-title">Eye Contact</span>
+                        </div>
+                        <div class="metric-value" id="eyeContactScore">--</div>
+                        <div class="metric-bar">
+                            <div class="metric-bar-fill" id="eyeContactBar"></div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <span class="metric-icon">⚡</span>
+                            <span class="metric-title">Speaking Pace</span>
+                        </div>
+                        <div class="metric-value" id="paceScore">-- WPM</div>
+                        <div class="metric-bar">
+                            <div class="metric-bar-fill" id="paceBar"></div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <span class="metric-icon">🎯</span>
+                            <span class="metric-title">Filler Words</span>
+                        </div>
+                        <div class="metric-value" id="fillerCount">0</div>
+                        <div class="filler-list" id="fillerList"></div>
+                    </div>
+
+                    <div class="transcript-card">
+                        <h4>Speech Transcript</h4>
+                        <div id="transcript" class="transcript-content">
+                            Start speaking to see your transcript...
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Screen -->
+            <div id="resultsScreen" class="screen">
+                <div class="results-card">
+                    <h2>Session Complete! 🎉</h2>
+                    
+                    <div class="overall-score">
+                        <div class="score-circle">
+                            <span id="overallScore">--</span>
+                            <span class="score-label">Overall Score</span>
+                        </div>
+                    </div>
+
+                    <div class="results-breakdown">
+                        <h3>Performance Breakdown</h3>
+                        
+                        <div class="result-item">
+                            <div class="result-header">
+                                <span>👁️ Eye Contact</span>
+                                <span id="resultEyeContact" class="result-score">--</span>
+                            </div>
+                            <p id="eyeContactFeedback" class="result-feedback"></p>
+                        </div>
+
+                        <div class="result-item">
+                            <div class="result-header">
+                                <span>⚡ Speaking Pace</span>
+                                <span id="resultPace" class="result-score">--</span>
+                            </div>
+                            <p id="paceFeedback" class="result-feedback"></p>
+                        </div>
+
+                        <div class="result-item">
+                            <div class="result-header">
+                                <span>🎯 Filler Words</span>
+                                <span id="resultFillers" class="result-score">--</span>
+                            </div>
+                            <p id="fillerFeedback" class="result-feedback"></p>
+                        </div>
+
+                        <div class="result-item">
+                            <div class="result-header">
+                                <span>🗣️ Speech Clarity</span>
+                                <span id="resultClarity" class="result-score">--</span>
+                            </div>
+                            <p id="clarityFeedback" class="result-feedback"></p>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button id="tryAgainBtn" class="btn btn-primary">Practice Again</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Made for students, by students 💙 | 100% Free & Open Source</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/blazeface"></script>
+    <script src="js/faceDetection.js"></script>
+    <script src="js/audioAnalysis.js"></script>
+    <script src="js/speechAnalysis.js"></script>
+    <script src="js/scoring.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
